@@ -1,0 +1,21 @@
+﻿version: "3.8"
+services:
+  backend:
+    image: tensorflow/tensorflow:2.11.0
+    container_name: elephant-backend
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - ./models:/app/../models
+    ports:
+      - "8000:8000"
+    command: /bin/bash -c "pip install --no-cache-dir fastapi uvicorn aiofiles python-multipart Pillow numpy opencv-python && python app.py"
+  frontend:
+    image: node:18
+    container_name: elephant-frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    command: /bin/bash -c "npm install && npm run dev -- --host 0.0.0.0"

@@ -1,0 +1,19 @@
+﻿# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# node
+node_modules/
+dist/
+.env
+
+# models & uploads
+models/effnet_skin_saved/
+backend/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
